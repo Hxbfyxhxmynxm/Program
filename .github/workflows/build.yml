@@ -13,11 +13,7 @@ jobs:
         with:
           gradle-version: 8.11.1
       - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
-      - run: unzip -q "$(ls *.zip | head -1)"
-      - name: Patch sources
-        run: |
-          sed -i 's/val p = mgr.getMediaProjection(code, data)/val p = mgr.getMediaProjection(code, data) ?: throw IllegalStateException("no projection")/' PhoneVROS/app/src/main/java/com/phonevros/MirrorService.kt
-          sed -i '/RENDERMODE_CONTINUOUS/d' PhoneVROS/app/src/main/java/com/phonevros/VRActivity.kt
+      - run: unzip -q "$(ls *v2*.zip | head -1)"
       - working-directory: PhoneVROS
         run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
